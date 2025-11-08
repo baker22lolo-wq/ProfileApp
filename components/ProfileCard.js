@@ -1,13 +1,19 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 
 export default function ProfileCard({ name, role, imageSource }) {
+
+  const handlePress = () => {
+    Alert.alert('Profile Selected', `You selected ${name}'s profile.`);
+  }
   return (
-    <View style={styles.card}>
-      <Image source={imageSource} style={styles.avatar} />
-      <Text style={styles.name}>{name}</Text>
-      <Text style={styles.role}>{role}</Text>
-    </View>
+    <TouchableOpacity onPress={handlePress}>
+      <View style={styles.card}>
+        <Image source={imageSource} style={styles.avatar} />
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.role}>{role}</Text>
+      </View>
+    </TouchableOpacity>
   );
 }
 
@@ -18,7 +24,6 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
     marginVertical: 10,
-    // Shadow for iOS
     shadowColor: '#00000013',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
